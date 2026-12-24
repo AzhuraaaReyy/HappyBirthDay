@@ -308,6 +308,19 @@
   height: calc(400 * var(--u));
 }
 
+/* Memenuhi lebar layar, supaya tepi fotonya yang terpotong ada di luar layar. */
+.photoSelfie {
+  left: calc(50% - max(52vw, 270 * var(--u)));
+  width: max(104vw, calc(540 * var(--u)));
+  height: calc(372 * var(--u));
+}
+
+.photoGraduation {
+  right: calc(16 * var(--u));
+  width: calc(330 * var(--u));
+  height: calc(414 * var(--u));
+}
+
 .couple {
   position: absolute;
   inset: 0;
@@ -480,6 +493,20 @@
     left: 2vw;
     width: min(27vw, calc(400 * var(--u)));
     height: min(calc(550 * var(--u)), 100svh - var(--bar) - 130 * var(--u));
+  }
+
+  .photoSelfie {
+    right: -1vw;
+    left: auto;
+    width: min(35vw, calc(640 * var(--u)));
+    height: calc(520 * var(--u));
+  }
+
+  .photoGraduation {
+    right: auto;
+    left: 1vw;
+    width: min(28vw, calc(440 * var(--u)));
+    height: min(calc(560 * var(--u)), 100svh - var(--bar) - 130 * var(--u));
   }
 
   .lilies {

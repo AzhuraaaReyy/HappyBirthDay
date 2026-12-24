@@ -1,348 +1,424 @@
 .track {
   position: relative;
-  /* Mulai 140svh sebelum section lagu selesai, saat halamannya menyusut menjadi nyala lilin. */
+  /* Mulai 140svh sebelum section lagu selesai, saat kertasnya naik menutupi halaman lagu. */
   margin-top: -240svh;
-  height: 388svh;
+  height: 1045svh;
   pointer-events: none;
 }
 
 .scene {
-  /* Tinggi nyala lilinnya; halaman lagu menyusut ke titik yang sama (lihat song-scene.tsx). */
-  --flame: 40svh;
+  /* Garis cakrawala; sama dengan HORIZON di walk.ts. */
+  --horizon: 56svh;
+  --wide: max(118vw, calc(860 * var(--u)));
 
-  color: #fff6ec;
+  color: #1d1416;
   text-align: center;
 }
 
-.scene[data-live] :is(.cake, .button) {
-  pointer-events: auto;
+/* --- Kertas yang naik menutupi halaman lagu, lalu menjadi langit --- */
+.sheets {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+  will-change: transform;
 }
 
-.night,
-.sky,
-.canvas,
-.lanterns,
-.candleLayer,
-.cakeLayer,
-.curtain {
+.sheetNews,
+.sheetGingham,
+.hillNews,
+.hillGingham,
+.front {
+  position: absolute;
+  left: calc(50% - var(--wide) / 2);
+  width: var(--wide);
+  max-width: none;
+}
+
+.sheetImage {
+  width: 100%;
+  max-width: none;
+}
+
+.sheetGingham {
+  top: calc(0.15 * var(--wide));
+}
+
+.sheetSky {
+  position: absolute;
+  top: calc(0.384 * var(--wide));
+  right: 0;
+  left: 0;
+  height: 100svh;
+}
+
+.skyEdge {
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: calc(50% - var(--wide) / 2);
+  width: var(--wide);
+  max-width: none;
+}
+
+.skyClip {
+  position: absolute;
+  inset: 0 0 -2px;
+  overflow: hidden;
+  background: #fce4ea;
+}
+
+/* --- Pemandangan --- */
+.cloud {
+  position: absolute;
+  top: calc(56 * var(--u) + var(--spare) * 0.2);
+  left: calc(50% - 47vw);
+  width: calc(210 * var(--u));
+}
+
+.cloud + .cloud {
+  top: calc(196 * var(--u) + var(--spare) * 0.3);
+  left: calc(50% + 47vw - 170 * var(--u));
+  width: calc(170 * var(--u));
+}
+
+.cloud + .cloud + .cloud {
+  top: calc(272 * var(--u) + var(--spare) * 0.5);
+  left: calc(50% - 34vw);
+  width: calc(120 * var(--u));
+}
+
+.hillNews {
+  top: calc(var(--horizon) - 205 * var(--u));
+}
+
+.hillGingham {
+  top: calc(var(--horizon) - 128 * var(--u));
+}
+
+.hillInner {
+  transform-origin: 50% 60%;
+}
+
+.ground {
+  position: absolute;
+  top: calc(var(--horizon) - 26 * var(--u));
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+.groundImage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(110vw, 104svh);
+  max-width: none;
+  translate: -50% 0;
+}
+
+.road {
+  position: absolute;
+  top: calc(28 * var(--u));
+  left: calc(50% - 290 * var(--u));
+  width: calc(580 * var(--u));
+  height: calc(100% - 26 * var(--u));
+  max-width: none;
+}
+
+.props {
   position: absolute;
   inset: 0;
 }
 
-.night,
-.curtain {
-  background: #0c0709;
-}
-
-.sky {
-  background: linear-gradient(#0c0709 0%, #1b0d1c 45%, #3a1526 78%, #5e2230 100%);
-}
-
-.canvas {
-  width: 100%;
-  height: 100%;
-}
-
-.lanterns,
-.couple,
-.ending,
-.line,
-.curtain {
-  visibility: hidden;
-  opacity: 0;
-}
-
-.lanterns {
-  overflow: clip;
-}
-
-.lantern {
+.prop {
   position: absolute;
   top: 0;
-  width: calc(var(--size) * var(--u));
-  margin-left: calc(var(--size) * var(--u) / -2);
-  border: calc(4 * var(--u)) solid #fff4e2;
-  border-bottom-width: calc(15 * var(--u));
-  border-radius: 3px;
-  box-shadow: 0 0 calc(34 * var(--u)) rgb(255 176 92 / 0.55);
-  transform: translateY(105svh);
+  left: 0;
+  z-index: 10;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--w) * var(--ratio) * var(--u));
+  transform-origin: 50% 100%;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.cutout {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.stitch {
+  position: absolute;
+  top: calc(-4 * var(--u));
+  left: calc(-4 * var(--u));
+  width: calc(8 * var(--u));
+  height: calc(34 * var(--u));
+  border-radius: 99px;
+  background: #a3232f;
+  will-change: transform;
+}
+
+.sign {
+  position: absolute;
+  inset: 0;
+}
+
+.post {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 5 * var(--u));
+  width: calc(10 * var(--u));
+  height: 40%;
+  background: #b98d62;
+  box-shadow: inset calc(-3 * var(--u)) 0 0 rgb(70 40 20 / 0.25);
+}
+
+.polaroid {
+  position: absolute;
+  inset: 0 0 18%;
+  background: #fff;
+  box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) rgb(50 20 25 / 0.35);
+  padding: 5% 5% 0;
 }
 
 .photo {
   width: 100%;
   aspect-ratio: 1;
+  height: 84%;
   object-fit: cover;
 }
 
-.wish {
-  position: absolute;
-  right: 0;
-  bottom: calc(100svh - var(--flame) + 74 * var(--u));
-  left: 0;
-  display: grid;
-  justify-items: center;
-  padding: 0 24px;
-}
-
-.wishTitle {
-  color: #ffd9a0;
-  font-family: var(--font-pacifico), cursive;
-  font-size: calc(39 * var(--u));
-  line-height: 1.5;
-}
-
-.wishBody {
-  max-width: max(280px, calc(400 * var(--u)));
-  margin-top: calc(8 * var(--u));
-  font-family: var(--font-palanquin), sans-serif;
-  font-size: max(17px, calc(25 * var(--u)));
-  line-height: 1.45;
-  text-wrap: balance;
-}
-
-.cake {
-  position: absolute;
-  top: calc(var(--flame) + 22 * var(--u));
-  left: calc(50% - 170 * var(--u));
-  width: calc(340 * var(--u));
-  height: calc(340 * var(--u));
-  cursor: pointer;
-}
-
-.cakeImage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-/* Lilinnya berdiri di belakang kue, jadi pangkalnya tertutup. */
-.stick {
-  position: absolute;
-  top: calc(-16 * var(--u));
-  left: calc(50% - 7 * var(--u));
-  width: calc(14 * var(--u));
-  height: calc(72 * var(--u));
-  border-radius: calc(4 * var(--u));
-  background: repeating-linear-gradient(-45deg, #fff4e2 0 calc(7 * var(--u)), #ff8fab calc(7 * var(--u)) calc(14 * var(--u)));
-}
-
-.flame {
-  position: absolute;
-  top: var(--flame);
-  left: 50%;
-  width: 0;
-  height: 0;
-}
-
-.glow {
-  position: absolute;
-  top: calc(-260 * var(--u));
-  left: calc(-260 * var(--u));
-  width: calc(520 * var(--u));
-  height: calc(520 * var(--u));
-  background: radial-gradient(closest-side, rgb(255 190 110 / 0.5), rgb(255 150 80 / 0.16) 45%, transparent);
-  animation: breathe 2.6s ease-in-out infinite;
-}
-
-.fire {
-  position: absolute;
-  bottom: calc(-6 * var(--u));
-  left: calc(-13 * var(--u));
-  width: calc(26 * var(--u));
-  height: calc(48 * var(--u));
-  transform-origin: 50% 100%;
-}
-
-.fireShape {
-  width: 100%;
-  height: 100%;
-  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
-  background: radial-gradient(ellipse at 50% 78%, #fff 0 18%, #ffe9a8 38%, #ffb03b 68%, #ff7a2f 100%);
-  box-shadow: 0 0 calc(22 * var(--u)) #ffb35c;
-  transform-origin: 50% 100%;
-  animation: flicker 0.9s ease-in-out infinite alternate;
-}
-
-.smoke {
-  position: absolute;
-  top: calc(-16 * var(--u));
-  left: calc(-13 * var(--u));
-  width: calc(26 * var(--u));
-  height: calc(26 * var(--u));
-  background: radial-gradient(closest-side, rgb(255 246 236 / 0.7), transparent);
-  opacity: 0;
-}
-
-.blowLayer {
-  position: absolute;
-  top: calc(var(--flame) + 374 * var(--u));
-  right: 0;
-  left: 0;
-}
-
-.button {
-  border-radius: 999px;
-  background: #ffd75e;
-  box-shadow: 0 0 28px rgb(255 190 92 / 0.45);
-  color: #5a0f1c;
-  padding: 10px 26px;
-  font-family: var(--font-palanquin), sans-serif;
-  font-size: max(17px, calc(22 * var(--u)));
-  font-weight: 600;
-  line-height: 1.35;
-  cursor: pointer;
-}
-
-.button:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
-}
-
-/* Foto kalian dari belakang, menatap langitnya. */
 .couple {
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: calc(270 * var(--u));
-  height: calc(330 * var(--u));
-  margin-left: calc(-135 * var(--u));
-  overflow: clip;
+  bottom: calc(-26 * var(--u));
+  left: calc(50% - 125 * var(--u));
+  z-index: 30;
+  width: calc(250 * var(--u));
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.steps {
+  transform-origin: 50% 100%;
+  will-change: transform;
 }
 
 .coupleImage {
   width: 100%;
-  height: auto;
-  filter: brightness(0.62) sepia(0.45) saturate(1.3);
 }
 
-.words,
-.ending {
+/* --- Catatan yang tergantung di benang --- */
+.note {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: calc(330 * var(--u));
-  left: 0;
+  top: calc(84 * var(--u) + var(--spare) * 0.35);
+  left: calc(50% - 232 * var(--u));
+  width: calc(464 * var(--u));
+  transform-origin: 50% -60svh;
+  will-change: transform;
 }
 
-.words::before,
-.ending::before {
-  position: absolute;
-  inset: 4% calc(50% - 300 * var(--u));
-  background: radial-gradient(closest-side, rgb(12 7 9 / 0.6) 40%, transparent);
-  content: "";
+.noteBody {
+  position: relative;
+  aspect-ratio: 1100 / 560;
 }
 
-.words:empty {
-  display: none;
-}
-
-.line {
+.notePaper {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.thread {
+  position: absolute;
+  bottom: 88%;
+  left: 14%;
+  width: 2px;
+  height: 80svh;
+  background: #a3232f;
+}
+
+.threadRight {
+  right: 14%;
+  left: auto;
+}
+
+.pin {
+  position: absolute;
+  top: calc(-26 * var(--u));
+  left: calc(50% - 32 * var(--u));
+  width: calc(64 * var(--u));
+}
+
+.noteText {
+  position: absolute;
+  inset: 12% 9% 9%;
   display: grid;
-  align-content: center;
-  width: max(300px, calc(410 * var(--u)));
-  max-width: calc(100vw - 40px);
-  margin: auto;
+  place-content: center;
+  color: #35181c;
   font-family: var(--font-pacifico), cursive;
-  font-size: max(21px, calc(33 * var(--u)));
-  line-height: 1.65;
-  text-shadow: 0 2px 12px #0c0709;
+  font-size: calc(28 * var(--u));
+  line-height: 1.62;
   text-wrap: balance;
 }
 
+/* --- Bukit terakhir --- */
+.heart {
+  position: absolute;
+  top: calc(158 * var(--u) + var(--spare) * 0.3);
+  left: calc(50% - 160 * var(--u));
+  width: calc(320 * var(--u));
+  stroke: #b3202e;
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+
+.heart path {
+  stroke-dasharray: 1;
+}
+
+.heart path + path {
+  opacity: 0.75;
+  stroke-width: 4;
+}
+
+.front {
+  top: calc(100svh - 262 * var(--u));
+}
+
 .ending {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 0 20px;
+  position: absolute;
+  top: calc(34 * var(--u) + var(--spare) * 0.3);
+  right: 0;
+  left: 0;
 }
 
-.ending > * {
-  position: relative;
-}
-
-.greeting > span {
-  display: block;
-}
-
-.greetingSmall {
-  color: #f9b9cb;
-  font-family: var(--font-pacifico), cursive;
-  font-size: calc(36 * var(--u));
-  line-height: 1.6;
-}
-
-.greetingName {
-  color: #ffd75e;
-  font-size: calc(98 * var(--u));
-  line-height: 1.1;
+/* Sama dengan judul "Happy BIRTHDAY" di section kedua. */
+.titleSmall,
+.titleLarge {
+  -webkit-text-stroke: calc(5 * var(--u)) #fff;
+  color: #000;
+  line-height: 1.12;
   paint-order: stroke fill;
-  -webkit-text-stroke: calc(8 * var(--u)) #b3131f;
 }
 
-.endingBody {
-  margin-top: calc(16 * var(--u));
+.titleSmall {
+  font-size: calc(40 * var(--u));
+  letter-spacing: 0.16em;
+}
+
+.titleLarge {
+  font-size: calc(54 * var(--u));
+  letter-spacing: 0.1em;
+}
+
+.ending p > span {
+  display: inline-block;
+  white-space: pre;
+}
+
+.name {
+  -webkit-text-stroke: calc(6 * var(--u)) #fff;
+  color: #a3232f;
+  font-family: var(--font-pacifico), cursive;
+  margin-top: calc(66 * var(--u));
+  font-size: calc(52 * var(--u));
+  line-height: 1.5;
+  paint-order: stroke fill;
+}
+
+.last {
+  position: absolute;
+  bottom: calc(18 * var(--u) + env(safe-area-inset-bottom));
+  left: calc(50% - 205 * var(--u));
+  width: calc(410 * var(--u));
+  height: calc(178 * var(--u));
+  will-change: transform;
+}
+
+.clip {
+  position: absolute;
+  top: calc(-10 * var(--u));
+  left: calc(-22 * var(--u));
+  width: calc(92 * var(--u));
+  rotate: 72deg;
+}
+
+.lastText {
+  position: absolute;
+  inset: 8% 6%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
   font-family: var(--font-palanquin), sans-serif;
-  font-size: max(17px, calc(25 * var(--u)));
+  font-size: max(15px, calc(21 * var(--u)));
   line-height: 1.4;
-  text-shadow: 0 1px 8px #0c0709, 0 0 3px #0c0709;
 }
 
-.endingBody + .endingBody {
-  margin-top: 0;
-  color: #ffd9a0;
-  font-weight: 600;
+.lastStrong {
+  color: #a3232f;
+  font-family: var(--font-pacifico), cursive;
+  font-size: calc(33 * var(--u));
+  line-height: 1.5;
 }
 
 .replay {
-  margin-top: calc(22 * var(--u));
-  background: rgb(255 246 236 / 0.14);
-  box-shadow: none;
-  color: #fff6ec;
-  font-size: max(15px, calc(18 * var(--u)));
-  padding: 9px 20px;
+  margin-top: calc(2 * var(--u));
+  border-bottom: 2px dashed #a3232f;
+  padding: 4px 6px 1px;
+  font-size: max(14px, calc(17 * var(--u)));
+  font-weight: 600;
+  cursor: pointer;
 }
 
-/* Tiap kata bergerak sendiri. */
-.line [data-word] {
-  display: inline-block;
-  margin-inline: 0.13em;
+.scene[data-live] .replay {
+  pointer-events: auto;
 }
 
-@keyframes flicker {
-  from {
-    transform: scale(1) skewX(-3deg);
-  }
-  50% {
-    transform: scale(0.94, 1.08) skewX(2deg);
-  }
-  to {
-    transform: scale(1.04, 0.95) skewX(4deg);
-  }
+.replay:focus-visible {
+  outline: 3px solid #a3232f;
+  outline-offset: 3px;
 }
 
-@keyframes breathe {
-  50% {
-    opacity: 0.75;
-  }
-}
-
-/* Tulisan kecilnya harus tetap terbaca saat ada foto yang lewat di belakangnya. */
-.ending::before {
-  background: radial-gradient(closest-side, rgb(12 7 9 / 0.76) 45%, transparent);
+.curtain {
+  position: absolute;
+  inset: 0;
+  background: #fce4ea;
+  opacity: 0;
+  visibility: hidden;
 }
 
 @media (min-aspect-ratio: 6/5) {
-  .words::before,
-  .ending::before {
-    inset: 0 calc(50% - 480 * var(--u));
+  .titleSmall {
+    font-size: calc(46 * var(--u));
   }
 
-  .line {
-    width: calc(760 * var(--u));
-    font-size: max(19px, calc(42 * var(--u)));
+  .titleLarge {
+    font-size: calc(62 * var(--u));
+  }
+}
+
+/* Ponsel yang direbahkan: catatan terakhirnya melebar supaya tulisannya muat. */
+@media (max-height: 480px) {
+  .last {
+    left: calc(50% - 190px);
+    width: 380px;
+    height: 104px;
+  }
+
+  .lastText {
+    line-height: 1.25;
+  }
+
+  .lastStrong {
+    font-size: 18px;
+  }
+
+  .replay {
+    padding-block: 0;
   }
 }
 
@@ -352,8 +428,15 @@
     height: 100svh;
   }
 
-  .fireShape,
-  .glow {
-    animation: none;
+  .sheets {
+    top: calc(-0.384 * var(--wide));
+  }
+
+  .couple {
+    bottom: calc(170 * var(--u));
+  }
+
+  .name {
+    rotate: -3deg;
   }
 }

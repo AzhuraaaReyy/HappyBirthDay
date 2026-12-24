@@ -17,7 +17,7 @@ npm run build   # hasil statis di folder out/
 - `src/components/wall/`: Frame 6 (dinding polaroid). Foto dan posisinya diatur di `photos.ts`.
 - `src/components/dome/`: kubah video. Daftar klip di `clips.ts`, videonya di `public/videos/`.
 - `src/components/song/`: lagu dan lirik. Judulnya di `song.ts`, lagunya di `public/audio/`, lirik beserta waktunya di `public/lagu.lrc`.
-- `src/components/closing/`: penutup (lilin dan langit malam). Semua tulisannya ada di `text.ts`.
+- `src/components/closing/`: penutup (berjalan di pemandangan kertas). Tulisannya di `text.ts`, potongan di sepanjang jalan di `props.ts`.
 - `public/images/`: gambar dari Figma, dikompres ke WebP.
 
 Posisi di file CSS memakai koordinat Figma (507 x 876); urutan animasi ada di `*-scene.tsx`.

@@ -4,15 +4,15 @@ import { useCallback, useEffect, useState, type RefObject } from "react";
 
 const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
 
-/** Setelah lagunya habis, ceritanya lanjut sendiri ke lilin di section penutup, kecuali pengunjung scroll sendiri. */
+/** Setelah lagunya habis, ceritanya lanjut sendiri sampai akhir section penutup, kecuali pengunjung scroll sendiri. */
 function glideToClosing() {
-  const target = ScrollTrigger.getById("closing")?.labelToScroll("candle");
+  const target = ScrollTrigger.getById("closing")?.labelToScroll("hold");
   if (!target) return;
   const abort = new AbortController();
   const glide = animate(window.scrollY, target, {
-    duration: 11,
+    duration: 40,
     delay: 1,
-    ease: "easeInOut",
+    ease: "linear",
     onUpdate: (value) => window.scrollTo(0, value),
     onComplete: () => abort.abort(),
   });

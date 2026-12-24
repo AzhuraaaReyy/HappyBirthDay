@@ -6,7 +6,17 @@ import { useRef } from "react";
 import { Picture } from "../story/primitives";
 import styles from "./song-scene.module.css";
 
-const PHOTOS = ["front", "back"] as const;
+/** Urutan tampil. Di desktop tiap foto punya sisi sendiri, bergantian kanan dan kiri. */
+const PHOTOS = [
+  { name: "front", side: "right", style: styles.photoFront },
+  { name: "back", side: "left", style: styles.photoBack },
+  { name: "selfie", side: "right", style: styles.photoSelfie },
+  { name: "graduation", side: "left", style: styles.photoGraduation },
+] as const;
+const photoAt = (turn: number) => turn % PHOTOS.length;
+/** Desktop: foto di sisi seberang, yaitu yang tampil sebelumnya (atau berikutnya, di awal lagu). */
+const partnerAt = (turn: number) => photoAt(turn > 0 ? turn - 1 : 1);
+
 const PETALS = 14;
 /** Foto yang sedang tidak disorot sedikit lebih pucat, tetapi tidak tembus pandang. */
 const BRIGHT = "contrast(1) brightness(1)";
@@ -14,51 +24,67 @@ const PALE = "contrast(0.6) brightness(1.3)";
 const WIDE = "(min-aspect-ratio: 6/5)";
 
 /**
- * Kedua foto kalian. Di ponsel, buket lili menyapu layar dan fotonya berganti di balik bunganya.
- * Di desktop keduanya tetap tampil, dan sorotannya berpindah bersama kelopak yang terbang.
+ * Keempat foto kalian, bergantian mengikuti lirik. Di ponsel, buket lili menyapu layar dan fotonya
+ * berganti di balik bunganya. Di desktop dua foto tampil berseberangan, dan sorotannya berpindah
+ * bersama kelopak yang terbang.
  */
-export function Couple({ photo, beat }: { photo: number; beat: number }) {
+export function Couple({ turn, beat }: { turn: number; beat: number }) {
   const root = useRef<HTMLDivElement>(null);
-  const shown = useRef(photo);
+  const shown = useRef(turn);
 
   useGSAP(
     () => {
-      const cut = (index: number) => root.current!.querySelector(`[data-cut=${PHOTOS[index]}]`);
-      const rest = (active = photo) => {
-        const wide = window.matchMedia(WIDE).matches;
-        gsap.set([cut(0), cut(1)], { xPercent: 0, rotation: 0, "--wipe-in": 1, "--wipe-out": 0 });
-        gsap.set(cut(active), { autoAlpha: 1, scale: 1, filter: BRIGHT });
-        gsap.set(cut(1 - active), wide ? { autoAlpha: 1, scale: 0.88, filter: PALE } : { autoAlpha: 0, scale: 1, filter: BRIGHT });
+      const cuts = PHOTOS.map(({ name }) => root.current!.querySelector(`[data-cut=${name}]`)!);
+      const layout = window.matchMedia(WIDE);
+      const rest = (at = turn) => {
+        gsap.set(cuts, { xPercent: 0, rotation: 0, scale: 1, autoAlpha: 0, filter: BRIGHT, "--wipe-in": 1, "--wipe-out": 0 });
+        if (layout.matches) gsap.set(cuts[partnerAt(at)], { autoAlpha: 1, scale: 0.88, filter: PALE });
+        gsap.set(cuts[photoAt(at)], { autoAlpha: 1 });
         gsap.set("[data-sweep], [data-petal]", { autoAlpha: 0 });
       };
-      const layout = window.matchMedia(WIDE);
       const onLayout = () => rest();
       layout.addEventListener("change", onLayout);
       const cleanup = () => layout.removeEventListener("change", onLayout);
 
-      const changed = shown.current !== photo;
-      shown.current = photo;
-      if (!changed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const before = shown.current;
+      shown.current = turn;
+      if (photoAt(before) === photoAt(turn) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         rest();
         return cleanup;
       }
 
-      rest(1 - photo);
-      const [incoming, outgoing] = [cut(photo), cut(1 - photo)];
+      rest(before);
+      const incoming = cuts[photoAt(turn)];
+      const outgoing = cuts[photoAt(before)];
+      const right = PHOTOS[photoAt(turn)].side === "right";
       const tl = gsap.timeline({ onComplete: onLayout });
       const petals = gsap.utils.toArray<HTMLElement>("[data-petal]", root.current);
       const spread = (i: number, step: number) => ((i * step) % PETALS) / PETALS;
 
       if (layout.matches) {
-        const from = photo === 0 ? 14 : 84;
-        tl.to(outgoing, { scale: 0.88, filter: PALE, duration: 1.5, ease: "sine.inOut" }, 0);
-        tl.to(incoming, { scale: 1.04, filter: BRIGHT, duration: 1.1, ease: "sine.inOut" }, 0.35);
-        tl.to(incoming, { scale: 1, duration: 0.8, ease: "sine.inOut" }, 1.45);
+        const from = right ? 14 : 84;
+        const was = [photoAt(before), partnerAt(before)];
+        const will = [photoAt(turn), partnerAt(turn)];
+        cuts.forEach((cut, i) => {
+          const active = i === will[0];
+          if (!was.includes(i) && !will.includes(i)) return;
+          gsap.set(cut, { "--wipe-angle": right ? "100deg" : "-100deg" });
+          if (!will.includes(i)) {
+            // Foto lama di sisi itu tersapu keluar.
+            tl.to(cut, { "--wipe-out": 1, duration: 1.4, ease: "sine.inOut" }, 0.2);
+          } else if (!was.includes(i)) {
+            tl.set(cut, { autoAlpha: 1, scale: 0.94, filter: active ? BRIGHT : PALE }, 0);
+            tl.fromTo(cut, { "--wipe-in": 0 }, { "--wipe-in": 1, duration: 1.5, ease: "sine.inOut", immediateRender: true }, 0.35);
+            tl.to(cut, { scale: active ? 1 : 0.88, duration: 1.7, ease: "sine.inOut" }, 0.35);
+          } else {
+            tl.to(cut, { scale: active ? 1 : 0.88, filter: active ? BRIGHT : PALE, duration: 1.5, ease: "sine.inOut" }, active ? 0.35 : 0);
+          }
+        });
         petals.forEach((petal, i) => {
           tl.fromTo(
             petal,
             { left: `${from + spread(i, 5) * 8 - 4}%`, bottom: `${22 + spread(i, 3) * 34}%`, x: 0, y: 0, rotation: i * 40, scale: 0.5 + spread(i, 9) * 0.7 },
-            { x: () => (photo === 0 ? 1 : -1) * window.innerWidth * 0.68, rotation: `+=${260 + i * 20}`, duration: 1.9 + spread(i, 9) * 0.7, ease: "sine.inOut" },
+            { x: () => (right ? 1 : -1) * window.innerWidth * 0.68, rotation: `+=${260 + i * 20}`, duration: 1.9 + spread(i, 9) * 0.7, ease: "sine.inOut" },
             i * 0.05,
           );
           tl.to(petal, { y: () => -window.innerHeight * (0.08 + spread(i, 3) * 0.12), duration: 1, ease: "sine.out", yoyo: true, repeat: 1 }, i * 0.05);
@@ -69,7 +95,7 @@ export function Couple({ photo, beat }: { photo: number; beat: number }) {
       }
 
       // Ponsel: tepi pergantiannya mengikuti buket yang lewat, bergantian arah tiap kali.
-      const way = photo === 0 ? -1 : 1;
+      const way = right ? -1 : 1;
       gsap.set([incoming, outgoing], { autoAlpha: 1, "--wipe-angle": way > 0 ? "100deg" : "-100deg" });
       tl.fromTo(outgoing, { "--wipe-out": 0, "--wipe-in": 1 }, { "--wipe-out": 1, duration: 1.5, ease: "sine.inOut" }, 0.35);
       tl.fromTo(incoming, { "--wipe-in": 0, "--wipe-out": 0 }, { "--wipe-in": 1, duration: 1.5, ease: "sine.inOut" }, 0.35);
@@ -97,7 +123,7 @@ export function Couple({ photo, beat }: { photo: number; beat: number }) {
       });
       return cleanup;
     },
-    { scope: root, dependencies: [photo], revertOnUpdate: true },
+    { scope: root, dependencies: [turn], revertOnUpdate: true },
   );
 
   // Tiap baris baru memberi dorongan kecil pada fotonya.
@@ -111,8 +137,8 @@ export function Couple({ photo, beat }: { photo: number; beat: number }) {
 
   return (
     <div ref={root} className={styles.couple}>
-      {(["back", "front"] as const).map((name) => (
-        <div key={name} data-anim={name} className={`${styles.photo} ${name === "back" ? styles.photoBack : styles.photoFront}`}>
+      {PHOTOS.map(({ name, side, style }) => (
+        <div key={name} data-anim={side === "left" ? "back" : "front"} className={`${styles.photo} ${style}`}>
           <div data-beat className={styles.beat}>
             <div data-cut={name} className={styles.cut}>
               <Picture src={`song/couple-${name}.webp`} className={styles.contain} />

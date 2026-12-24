@@ -13,13 +13,13 @@ import { Message } from "./message";
 import styles from "./song-scene.module.css";
 import { useAutoplay } from "./use-autoplay";
 
-/** Kedua foto bergantian setiap sekian baris lirik. */
-const LINES_PER_PHOTO = 4;
+/** Keempat foto bergantian setiap sekian baris lirik. */
+const LINES_PER_PHOTO = 2;
 
 /** Saat halaman lagunya mulai terbuka di timeline, setelah ucapannya selesai dibaca. */
 const PAGE = 7.4;
 
-/** Saat halaman lagunya mulai menyusut menjadi nyala lilin di section penutup. */
+/** Saat kertas dari section penutup mulai naik menutupi halaman lagunya. */
 const EXIT = 11.8;
 
 export function SongScene() {
@@ -169,12 +169,7 @@ export function SongScene() {
         tl.fromTo("[data-anim=lyrics]", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, PAGE + 2.5);
         tl.addLabel("hold", PAGE + 3.2);
 
-        // 5. Halamannya menyusut sampai menjadi nyala lilin; titiknya sama dengan --flame di section penutup.
-        tl.to([disc, button, "[data-anim=hint]"], { autoAlpha: 0, duration: 0.3 }, EXIT);
-        tl.to("[data-anim=player]", { y: 90, autoAlpha: 0, duration: 0.4, ease: "power2.in" }, EXIT);
-        tl.to("[data-anim=heading], [data-anim=lyrics], [data-anim=bubble]", { autoAlpha: 0, duration: 0.4 }, EXIT + 0.1);
-        tl.to("[data-anim=page]", { clipPath: "circle(0% at 50% 40%)", duration: 1.4, ease: "power2.inOut" }, EXIT + 0.15);
-        tl.to("[data-anim=page]", { backgroundColor: "#ffd9a0", duration: 0.7, ease: "none" }, EXIT + 0.7);
+        // 5. Halamannya diam sementara kertas-kertas di section penutup naik menutupinya.
         tl.to({}, { duration: 0.1 }, EXIT + 1.6);
       });
       scene.current?.setAttribute("data-ready", "");
@@ -182,7 +177,7 @@ export function SongScene() {
     { scope: track },
   );
 
-  const photo = index < 0 ? 0 : Math.floor(index / LINES_PER_PHOTO) % 2;
+  const turn = index < 0 ? 0 : Math.floor(index / LINES_PER_PHOTO);
 
   return (
     <section ref={track} data-scene="song" className={styles.track}>
@@ -222,7 +217,7 @@ export function SongScene() {
             <Lyrics lines={lines} index={index} time={time} playing={playing} />
           </div>
 
-          <Couple photo={photo} beat={index} />
+          <Couple turn={turn} beat={index} />
           <p data-anim="bubble" className={styles.bubble}>
             Lagu kesukaan kita berdua
           </p>
