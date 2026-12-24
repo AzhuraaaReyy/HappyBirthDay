@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-lakki-reddy);
+}
+
+body {
+  background: #f7d3dc;
+  color: #000;
+  font-family: var(--font-display), system-ui, sans-serif;
+}

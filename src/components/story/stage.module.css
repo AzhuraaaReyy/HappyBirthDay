@@ -1,0 +1,106 @@
+/*
+ * Dasar bersama semua adegan. Semua angka memakai koordinat frame Figma
+ * (507 x 876) dikali --u, yaitu ukuran 1px Figma di layar. Frame selalu muat utuh.
+ *   --spare  sisa tinggi layar (ponsel jangkung)
+ *   --edge   jarak dari sisi frame ke sisi layar (tablet dan desktop)
+ *   --side   seberapa jauh kartu digeser ke samping (hanya desktop)
+ */
+.scene {
+  --u: min(100vw / 507, 100svh / 876);
+  --spare: calc(100svh - 876 * var(--u));
+  --edge: calc(50vw - 253.5 * var(--u));
+  --side: 0px;
+
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .scene {
+    --side: calc(var(--edge) * 0.56);
+  }
+}
+
+.frame {
+  position: absolute;
+  left: calc(50% - 253.5 * var(--u));
+  width: calc(507 * var(--u));
+  height: calc(876 * var(--u));
+  pointer-events: none;
+}
+
+/* Lapisan yang posisinya diatur lewat place() di layout.ts. */
+.item {
+  --shift-x: 0;
+  --shift-y: 0;
+
+  position: absolute;
+  left: calc(
+    (var(--x) + var(--shift-x)) * var(--u) + var(--edge) * var(--to-edge)
+  );
+  top: calc(
+    (var(--y) + var(--shift-y)) * var(--u) + var(--spare) * var(--drop)
+  );
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+@media (min-aspect-ratio: 6/5) {
+  .item {
+    --shift-x: var(--wide-x);
+    --shift-y: var(--wide-y);
+  }
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.chevron {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+  rotate: 45deg;
+}
+
+/* Latar yang sama dipakai semua adegan, jadi perpindahannya tidak terputus. */
+.backdrop {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: clip;
+}
+
+.backdropImage {
+  position: absolute;
+  inset: -5%;
+}
+
+/* Latar sedikit lebih gelap mulai adegan kedua. */
+.backdropShade {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.15);
+}
+
+/* Sebelum GSAP siap, jangan sampai kejutannya terlihat lebih dulu. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .scene:not([data-ready]) .frame {
+    visibility: hidden;
+  }
+}

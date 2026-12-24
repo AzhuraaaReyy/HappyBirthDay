@@ -1,0 +1,168 @@
+.track {
+  position: relative;
+  /* Mulai 140svh sebelum adegan surat selesai, jadi fotonya masuk saat suratnya masih terbuka. */
+  margin-top: -240svh;
+  height: 1735svh;
+  pointer-events: none;
+}
+
+/* Tinggi dinding selalu setinggi layar, jadi kartunya ikut membesar di ponsel jangkung. */
+.scene {
+  --v: calc(100svh / 876);
+}
+
+/* Bingkai putih polaroid di luar tepi layar: baru terlihat saat fotonya diperkecil. */
+.photoFrame {
+  --rim: 5vmin;
+
+  position: absolute;
+  inset: calc(-1 * var(--rim)) calc(-1 * var(--rim)) calc(-3.4 * var(--rim));
+  background: #fff;
+  box-shadow: 0 3vmin 8vmin rgb(70 10 30 / 0.4);
+}
+
+.photoWindow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.background {
+  position: absolute;
+  inset: -4%;
+}
+
+.background img {
+  object-position: 50% 48%;
+}
+
+/* Menggantikan foto latar setelah pasangannya "keluar", supaya wajahnya tidak terlihat dobel. */
+.blur img {
+  object-position: 50% 48%;
+}
+
+.blur {
+  position: absolute;
+  inset: -4%;
+}
+
+.night {
+  position: absolute;
+  inset: 0;
+  background: #0c0709;
+  visibility: hidden;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.card {
+  --size: calc(var(--w) * var(--v));
+
+  position: absolute;
+  z-index: calc(var(--z) + var(--lift, 0));
+  top: calc(var(--y) * var(--v));
+  left: calc(50% + (var(--x) - 253.5) * var(--u) + var(--edge) * var(--k));
+  width: var(--size);
+  height: calc(var(--size) * 1.25);
+  margin: calc(var(--size) * -0.625) 0 0 calc(var(--size) * -0.5);
+}
+
+.tilt,
+.flipper {
+  position: absolute;
+  inset: 0;
+}
+
+.flipper {
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+/* Lubang bingkai, sedikit dilebihkan supaya tidak ada celah di tepinya. */
+.window {
+  position: absolute;
+  top: 9%;
+  left: 11%;
+  width: 78.4%;
+  height: 63%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.develop {
+  position: absolute;
+  inset: 0;
+  background: #efe3cf;
+  opacity: 0;
+}
+
+.couple {
+  position: absolute;
+  z-index: 50;
+  top: calc(266.3 * var(--v));
+  left: calc(50% + (226.8 - 253.5) * var(--u));
+  width: calc(288.3 * var(--v));
+  height: calc(360.7 * var(--v));
+  margin-left: calc(-144.15 * var(--v));
+  filter: drop-shadow(0 0 calc(10 * var(--u)) rgb(0 0 0 / 0.45));
+}
+
+.heart {
+  position: absolute;
+  z-index: 49;
+  top: 50%;
+  left: 50%;
+  width: calc(58 * var(--u));
+  height: calc(58 * var(--u));
+  margin: calc(-29 * var(--u));
+  visibility: hidden;
+}
+
+.heart img {
+  object-fit: contain;
+}
+
+@media (min-aspect-ratio: 6/5) {
+  .card {
+    --size: calc(304 * var(--v));
+
+    top: calc(var(--desk-y) * var(--v));
+    left: calc(50% + 50% * var(--k));
+  }
+
+  /* Di desktop pasangan ini berdiri di depan semua polaroid. */
+  .couple {
+    z-index: 90;
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    width: calc(500 * var(--v));
+    height: calc(625.6 * var(--v));
+    margin-left: calc(-250 * var(--v));
+  }
+
+  .heart {
+    z-index: 89;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    margin-top: 0;
+    height: 100svh;
+  }
+}

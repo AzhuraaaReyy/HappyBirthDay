@@ -1,0 +1,360 @@
+.track {
+  position: relative;
+  height: 700svh;
+}
+
+.upper {
+  top: calc(var(--spare) * 0.45);
+}
+
+.lower {
+  top: var(--spare);
+}
+
+.searchFrame {
+  top: calc(var(--spare) * 0.3);
+}
+
+.layer {
+  position: absolute;
+}
+
+/* --- Hati --- */
+.heart,
+.heartFlipped {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  filter: blur(calc(2.5 * var(--u)));
+}
+
+.heartFlipped {
+  transform: rotate(-179.94deg) scaleY(-1);
+}
+
+.heartTopRight {
+  left: calc(414 * var(--u) + var(--side));
+  top: calc(84 * var(--u));
+  width: calc(107 * var(--u));
+  height: calc(107 * var(--u));
+}
+
+.heartTopCenter {
+  left: calc(233 * var(--u));
+  top: calc(138 * var(--u));
+  width: calc(79 * var(--u));
+  height: calc(79 * var(--u));
+}
+
+.heartTopLeft {
+  left: calc(-22 * var(--u) - var(--side));
+  top: calc(55 * var(--u));
+  width: calc(105 * var(--u));
+  height: calc(105 * var(--u));
+}
+
+.heartRight {
+  left: calc(339 * var(--u) + var(--side) * 0.7);
+  top: calc(478 * var(--u));
+  width: calc(194 * var(--u));
+  height: calc(194 * var(--u));
+}
+
+.heartLeft {
+  left: calc(-51 * var(--u) - var(--side) * 0.7);
+  top: calc(565 * var(--u));
+  width: calc(201 * var(--u));
+  height: calc(201 * var(--u));
+}
+
+/* --- Kartu foto: satu aset bingkai, dipotong jadi dua supaya bisa bergerak terpisah --- */
+.cardLeft,
+.cardRight {
+  top: 0;
+  width: 100%;
+  height: calc(657 * var(--u));
+}
+
+.cardLeft {
+  left: calc(-1 * var(--side));
+  transform-origin: 28% 48%;
+}
+
+.cardRight {
+  left: var(--side);
+  transform-origin: 75% 48%;
+}
+
+.frames {
+  position: absolute;
+  left: calc(-65 * var(--u));
+  top: calc(-103 * var(--u));
+  width: calc(637 * var(--u));
+  height: calc(760 * var(--u));
+  max-width: none;
+  object-fit: cover;
+}
+
+.framesLeft {
+  clip-path: polygon(0 0, 51.5% 0, 51.5% 45%, 53.15% 63.2%, 55.8% 75.2%, 56.2% 100%, 0 100%);
+}
+
+.framesRight {
+  clip-path: polygon(51.5% 0, 100% 0, 100% 100%, 58% 100%, 58% 73.4%, 55.9% 72.7%, 53.7% 63.2%, 51.5% 45%);
+}
+
+/* Di aset aslinya sudut ini tertutup kartu kiri; diisi supaya utuh saat kartunya terpisah. */
+.cardRightCorner {
+  position: absolute;
+  left: calc(-65 * var(--u));
+  top: calc(-103 * var(--u));
+  width: calc(637 * var(--u));
+  height: calc(760 * var(--u));
+  background: #e6e6e6;
+  clip-path: polygon(54.3% 60%, 52.9% 72%, 53.3% 72.8%, 58.2% 73.05%, 58.2% 71%, 55% 60.5%);
+}
+
+.photoLeft {
+  position: absolute;
+  left: calc(16.08 * var(--u));
+  top: calc(137.88 * var(--u));
+  width: calc(252 * var(--u));
+  height: calc(272.07 * var(--u));
+  display: grid;
+  place-items: center;
+}
+
+.photoLeftImage {
+  width: calc(205.92 * var(--u));
+  height: calc(267.58 * var(--u));
+  max-width: none;
+  object-fit: cover;
+  transform: rotate(-2.37deg) skewX(7.59deg) scaleY(0.99);
+}
+
+.photoRight {
+  position: absolute;
+  left: calc(285.76 * var(--u));
+  top: calc(167.19 * var(--u));
+  width: calc(187.48 * var(--u));
+  height: calc(192.63 * var(--u));
+  mask: url("/images/opening/photo-right-mask.svg") no-repeat
+    calc(-2.334 * var(--u)) calc(3.231 * var(--u)) /
+    calc(192.106 * var(--u)) calc(186.106 * var(--u));
+}
+
+/* --- Potret --- */
+.portraitGray {
+  left: calc(-100 * var(--u));
+  top: calc(-115 * var(--u));
+  width: calc(823 * var(--u));
+  height: calc(1237 * var(--u));
+}
+
+.portraitGray img {
+  opacity: 0.8;
+}
+
+.portrait {
+  left: calc(-103 * var(--u));
+  top: calc(108 * var(--u));
+  width: calc(607 * var(--u));
+  height: calc(912 * var(--u));
+}
+
+/* Skala dipasang di isi, karena GSAP mengatur sendiri transform lapisannya. Titik tumpu: tengah bawah frame. */
+.portraitGray > div {
+  transform-origin: 43% 80%;
+}
+
+.portrait > div {
+  transform-origin: 58.6% 84%;
+}
+
+.cardLeft > div {
+  transform-origin: 28% 48%;
+}
+
+.cardRight > div {
+  transform-origin: 75% 48%;
+}
+
+/* --- Bayangan bawah --- */
+.shade {
+  position: absolute;
+  inset: 0 calc(253.5 * var(--u) - 50vw);
+}
+
+.shade > div {
+  position: absolute;
+  left: calc(-100 * var(--u));
+  right: calc(-100 * var(--u));
+  background: #000;
+  filter: blur(calc(25 * var(--u)));
+}
+
+.shadeTop {
+  top: calc(549 * var(--u));
+  height: calc(367 * var(--u));
+  opacity: 0.2;
+}
+
+.shadeMiddle {
+  top: calc(630 * var(--u));
+  height: calc(305 * var(--u));
+  opacity: 0.3;
+}
+
+.shadeBottom {
+  top: calc(728 * var(--u));
+  height: calc(196 * var(--u));
+  opacity: 0.4;
+}
+
+/* --- Ucapan --- */
+.greeting {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  white-space: nowrap;
+  line-height: normal;
+  transform-origin: 50% 100%;
+}
+
+.happy,
+.birthday,
+.name {
+  position: absolute;
+}
+
+.happy {
+  left: calc(284 * var(--u));
+  top: calc(657 * var(--u));
+  font-size: calc(64 * var(--u));
+  /* Stroke luar 2px di Figma = 4px stroke tengah di CSS. */
+  -webkit-text-stroke: calc(4 * var(--u)) #fff;
+}
+
+.birthday {
+  left: calc(23 * var(--u));
+  top: calc(718 * var(--u));
+  font-size: calc(100 * var(--u));
+  -webkit-text-stroke: calc(4 * var(--u)) #fff;
+}
+
+.birthday span {
+  display: inline-block;
+}
+
+.name {
+  left: calc(91 * var(--u));
+  top: calc(821 * var(--u));
+  font-size: calc(24 * var(--u));
+}
+
+/* --- Kolom pencarian --- */
+.search {
+  position: absolute;
+  left: calc(61 * var(--u));
+  top: calc(32 * var(--u));
+  width: calc(412 * var(--u));
+  height: calc(48 * var(--u));
+  pointer-events: auto;
+}
+
+.searchButton {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.searchButton:focus-visible {
+  outline: 3px solid #b3122f;
+  outline-offset: 4px;
+}
+
+.searchImage {
+  position: absolute;
+  left: calc(-30 * var(--u));
+  top: calc(-111 * var(--u));
+  width: calc(473 * var(--u));
+  height: calc(286 * var(--u));
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.searchText {
+  position: absolute;
+  left: calc(106 * var(--u));
+  top: calc(12 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: normal;
+  white-space: pre;
+}
+
+/* --- Petunjuk scroll --- */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 36px;
+  translate: -50% 0;
+  color: #b3122f;
+}
+
+.next {
+  position: absolute;
+  left: 50%;
+  bottom: calc(8 * var(--u));
+  translate: -50% 0;
+}
+
+.nextChevron {
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  border-width: 0 2px 2px 0;
+}
+
+/* Ponsel jangkung: potret sedikit diperbesar supaya tetap menutup bagian bawah kartu. */
+@media (max-aspect-ratio: 52/100) {
+  .portraitGray > div,
+  .portrait > div {
+    scale: 1.14;
+  }
+}
+
+/* Desktop: kartu foto melebar ke kiri dan kanan, potret dan ucapan di tengah. */
+@media (min-aspect-ratio: 1/1) {
+  .cardLeft > div,
+  .cardRight > div {
+    scale: 1.12;
+  }
+
+  .portraitGray > div,
+  .portrait > div {
+    scale: 1.18;
+  }
+
+  .greeting {
+    scale: 1.2;
+  }
+
+  .search {
+    left: calc(47.5 * var(--u));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    height: 100svh;
+  }
+
+  .hint,
+  .next {
+    display: none;
+  }
+}

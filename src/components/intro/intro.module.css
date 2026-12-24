@@ -1,0 +1,223 @@
+/* Menutup seluruh layar sampai amplopnya dibuka. Ukuran memakai satuan yang sama dengan stage. */
+.overlay {
+  --u: min(100vw / 507, 100svh / 876);
+
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: block;
+  width: 100%;
+  overflow: clip;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-aspect-ratio: 6/5) {
+  .overlay {
+    --u: calc(100svh / 720);
+  }
+}
+
+.overlay:focus-visible .hint {
+  outline: 3px solid currentColor;
+  outline-offset: 6px;
+}
+
+/* Posisi awalnya sama dengan latar cerita, jadi saat memudar latarnya tidak melompat. */
+.background {
+  position: absolute;
+  inset: -5%;
+  scale: 1.3;
+  translate: 0 6%;
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  color: #6d1018;
+  font-size: calc(37 * var(--u));
+  line-height: 1.2;
+}
+
+.hint {
+  border-radius: 999px;
+  background: #7c0f16;
+  padding: calc(9 * var(--u)) calc(26 * var(--u));
+  color: #fff6ec;
+  font-family: var(--font-palanquin), sans-serif;
+  font-size: max(16px, calc(19 * var(--u)));
+  line-height: 1.4;
+}
+
+.envelope {
+  position: relative;
+  width: calc(400 * var(--u));
+  height: calc(268 * var(--u));
+  margin: calc(56 * var(--u)) 0 calc(60 * var(--u));
+}
+
+.envelope > * {
+  position: absolute;
+}
+
+.back {
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(8 * var(--u));
+  background: url("/images/letter/fabric.webp") center / 150%;
+  box-shadow: 0 calc(16 * var(--u)) calc(36 * var(--u)) rgb(90 20 30 / 0.35);
+}
+
+.back::after {
+  position: absolute;
+  inset: 0;
+  background: rgb(40 0 5 / 0.3);
+  content: "";
+}
+
+.card {
+  z-index: 1;
+  inset: calc(14 * var(--u)) calc(24 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(38 * var(--u));
+  background: url("/images/letter/paper.webp") right center / 135% 100%;
+  box-shadow: 0 0 calc(10 * var(--u)) rgb(60 20 20 / 0.3);
+  color: #6d1018;
+  font-family: var(--font-pacifico), cursive;
+  line-height: 1.5;
+}
+
+.cardSmall {
+  font-size: calc(20 * var(--u));
+}
+
+.cardName {
+  font-size: calc(37 * var(--u));
+}
+
+/* Bagian depan: dua lipatan samping dan satu lipatan bawah. */
+.pocket {
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(8 * var(--u));
+}
+
+.fold {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 calc(3 * var(--u)) rgb(80 40 30 / 0.45));
+}
+
+.fold::before {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--tint), var(--tint)),
+    url("/images/letter/paper.webp") right center / 135% 100%;
+  content: "";
+  clip-path: var(--shape);
+}
+
+.foldLeft {
+  --tint: rgb(150 90 70 / 0.14);
+  --shape: polygon(0 0, 52% 56%, 0 100%);
+}
+
+.foldRight {
+  --tint: rgb(150 90 70 / 0.14);
+  --shape: polygon(100% 0, 48% 56%, 100% 100%);
+}
+
+.foldBottom {
+  --tint: rgb(255 255 255 / 0.12);
+  --shape: polygon(0 100%, 46% 52%, 50% 49%, 54% 52%, 100% 100%);
+}
+
+.flap {
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 62%;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+
+.flapFront,
+.flapBack {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  clip-path: polygon(0 0, 100% 0, 54% 96%, 50% 100%, 46% 96%);
+}
+
+.flapFront {
+  background:
+    linear-gradient(rgb(255 255 255 / 0.2), rgb(120 60 45 / 0.28)),
+    url("/images/letter/paper.webp") right center / 135% 160%;
+}
+
+.flapBack {
+  background: url("/images/letter/fabric.webp") center / 150%;
+  transform: rotateX(180deg);
+  /* Dibalik, karena sisi ini ikut terputar. */
+  clip-path: polygon(0 100%, 100% 100%, 54% 4%, 50% 0, 46% 4%);
+}
+
+.seal {
+  z-index: 4;
+  top: 44%;
+  left: calc(50% - 50 * var(--u));
+  width: calc(100 * var(--u));
+  height: calc(100 * var(--u));
+}
+
+.contain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.burst {
+  z-index: 5;
+  top: 53%;
+  left: calc(50% - 21 * var(--u));
+  width: calc(42 * var(--u));
+  height: calc(42 * var(--u));
+  visibility: hidden;
+}
+
+.heart {
+  position: absolute;
+  width: calc(var(--size) * var(--u));
+  height: calc(var(--size) * var(--u));
+}
+
+/* Amplopnya baru tampil setelah animasi masuknya siap. */
+@media (prefers-reduced-motion: no-preference) {
+  .overlay:not([data-ready]) .center,
+  .overlay:not([data-ready]) .heart {
+    visibility: hidden;
+  }
+}
+
+/* Tanpa JavaScript amplopnya tidak bisa dibuka, jadi jangan menghalangi. */
+@media (scripting: none) {
+  .overlay {
+    display: none;
+  }
+}

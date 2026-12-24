@@ -1,0 +1,92 @@
+.track {
+  position: relative;
+  /* Mulai tepat saat adegan sebelumnya selesai; latarnya dipakai bersama. */
+  margin-top: -100svh;
+  height: 1035svh;
+  pointer-events: none;
+}
+
+/* --- Teks --- */
+.title,
+.date {
+  position: absolute;
+  white-space: pre;
+  line-height: normal;
+}
+
+.title span {
+  display: inline-block;
+}
+
+.happy {
+  left: calc(186 * var(--u));
+  top: calc(16 * var(--u) + var(--spare) * 0.15);
+  font-size: calc(36 * var(--u));
+}
+
+.birthday {
+  left: calc(123 * var(--u));
+  top: calc(63 * var(--u) + var(--spare) * 0.15);
+  font-size: calc(48 * var(--u));
+}
+
+.message {
+  position: absolute;
+  left: calc(103 * var(--u));
+  top: calc(113 * var(--u) + var(--spare) * 0.17);
+  width: calc(335 * var(--u));
+  font-family: var(--font-palanquin), sans-serif;
+  font-size: calc(14 * var(--u));
+  line-height: 1.8;
+  text-align: center;
+}
+
+.date {
+  left: calc(193 * var(--u));
+  top: calc(365 * var(--u) + var(--spare) * 0.55);
+  font-size: calc(20 * var(--u));
+}
+
+/* Ponsel jangkung: ada ruang lebih, jadi pesannya diperbesar supaya nyaman dibaca. */
+@media (max-aspect-ratio: 52/100) {
+  .message {
+    font-size: calc(17 * var(--u));
+    line-height: 1.5;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) {
+  /* Di Figma dua baris judul ini tidak sejajar tengah; di layar lebar itu terlihat miring. */
+  .happy,
+  .birthday,
+  .date {
+    left: 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .message {
+    left: calc(86 * var(--u));
+  }
+}
+
+/* Desktop: polaroid membentuk rangkaian diagonal yang tetap saling menempel. */
+@media (min-aspect-ratio: 6/5) {
+  .card > div {
+    scale: 1.25;
+  }
+
+  .message {
+    left: calc(43.5 * var(--u));
+    width: calc(420 * var(--u));
+    font-size: calc(16 * var(--u));
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    margin-top: 0;
+    height: 100svh;
+  }
+}

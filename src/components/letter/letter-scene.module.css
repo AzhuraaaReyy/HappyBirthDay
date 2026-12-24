@@ -1,0 +1,88 @@
+.track {
+  position: relative;
+  /* Mulai tepat saat adegan sebelumnya selesai; latarnya dipakai bersama. */
+  margin-top: -100svh;
+  height: 1382svh;
+  pointer-events: none;
+}
+
+.fabric {
+  position: absolute;
+  left: calc(-357 * var(--u));
+  top: calc(-70 * var(--u));
+  width: calc(599 * var(--u));
+  height: calc(946 * var(--u) + var(--spare));
+}
+
+.newspaper {
+  position: absolute;
+  left: calc(234 * var(--u));
+  top: calc(34 * var(--u));
+  width: calc(262 * var(--u));
+  height: calc(808 * var(--u) + var(--spare));
+}
+
+.sheetBody {
+  position: absolute;
+  inset: 0;
+}
+
+.clip {
+  position: absolute;
+  left: calc(-31.4 * var(--u));
+  top: calc(27.2 * var(--u));
+  width: calc(130.1 * var(--u));
+  height: calc(33.65 * var(--u));
+}
+
+.clip img {
+  rotate: -48.7deg;
+}
+
+.text {
+  position: absolute;
+  font-family: var(--font-pacifico), cursive;
+  font-size: calc(11 * var(--u));
+  line-height: normal;
+}
+
+.first {
+  left: calc(48 * var(--u));
+  top: calc(86 * var(--u));
+  width: calc(165 * var(--u));
+}
+
+.second {
+  left: calc(144 * var(--u));
+  top: calc(337 * var(--u));
+  width: calc(204 * var(--u));
+  text-align: right;
+}
+
+/* Desktop: kain menutup sisi kiri sampai tepi layar, suratnya diperbesar. */
+@media (min-aspect-ratio: 6/5) {
+  .fabric {
+    left: calc(-1 * max(357 * var(--u), var(--edge) + 20 * var(--u)));
+    width: calc(
+      242 * var(--u) + max(357 * var(--u), var(--edge) + 20 * var(--u))
+    );
+  }
+
+  .newspaper {
+    left: calc(234 * var(--u));
+    top: calc(-20 * var(--u));
+    width: calc(410 * var(--u));
+    height: calc(916 * var(--u));
+  }
+
+  .sheetBody {
+    scale: 1.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    margin-top: 0;
+    height: 100svh;
+  }
+}

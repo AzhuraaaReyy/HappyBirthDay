@@ -1,0 +1,90 @@
+.message {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+
+/* Piringannya berada tepat di atas teks; lihat `lifted` di song-scene.tsx. */
+.text {
+  position: absolute;
+  top: calc(50svh - 95 * var(--u));
+  right: 0;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  padding: 0 24px;
+}
+
+.to {
+  color: #f9b9cb;
+  font-family: var(--font-pacifico), cursive;
+  font-size: calc(40 * var(--u));
+  line-height: 1.5;
+}
+
+.greeting {
+  margin-top: calc(16 * var(--u));
+  color: #ffd75e;
+  font-size: calc(82 * var(--u));
+  line-height: 1.02;
+  paint-order: stroke fill;
+  -webkit-text-stroke: calc(7 * var(--u)) #b3131f;
+}
+
+.row {
+  display: block;
+}
+
+.row > span {
+  display: inline-block;
+  white-space: pre;
+}
+
+.song {
+  max-width: max(290px, calc(420 * var(--u)));
+  margin-top: calc(22 * var(--u));
+  color: #fff6ec;
+  font-family: var(--font-palanquin), sans-serif;
+  font-size: max(17px, calc(27 * var(--u)));
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.heart {
+  position: absolute;
+  top: calc(50svh - 210 * var(--u));
+  left: calc(50% + (var(--x) - var(--size) / 2) * var(--u));
+  width: calc(var(--size) * var(--u));
+  height: calc(var(--size) * var(--u));
+}
+
+.picture {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (min-aspect-ratio: 6/5) {
+  .to {
+    font-size: calc(42 * var(--u));
+  }
+
+  .greeting {
+    font-size: calc(92 * var(--u));
+  }
+
+  .song {
+    max-width: calc(620 * var(--u));
+    font-size: max(17px, calc(29 * var(--u)));
+  }
+}
+
+/* Tanpa animasi, ucapannya menjadi satu layar sendiri di atas halaman lagu. */
+@media (prefers-reduced-motion: reduce) {
+  .message {
+    top: -100svh;
+    bottom: auto;
+    height: 100svh;
+    background: #0c0709;
+  }
+}

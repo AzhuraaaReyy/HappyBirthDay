@@ -1,0 +1,21 @@
+.body {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+
+.window {
+  position: absolute;
+  overflow: hidden;
+  background: #fff;
+}
+
+.window img {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+}
+
+.mirrored {
+  transform: scaleX(-1);
+}

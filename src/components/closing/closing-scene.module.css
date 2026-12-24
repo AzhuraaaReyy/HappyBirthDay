@@ -1,0 +1,359 @@
+.track {
+  position: relative;
+  /* Mulai 140svh sebelum section lagu selesai, saat halamannya menyusut menjadi nyala lilin. */
+  margin-top: -240svh;
+  height: 388svh;
+  pointer-events: none;
+}
+
+.scene {
+  /* Tinggi nyala lilinnya; halaman lagu menyusut ke titik yang sama (lihat song-scene.tsx). */
+  --flame: 40svh;
+
+  color: #fff6ec;
+  text-align: center;
+}
+
+.scene[data-live] :is(.cake, .button) {
+  pointer-events: auto;
+}
+
+.night,
+.sky,
+.canvas,
+.lanterns,
+.candleLayer,
+.cakeLayer,
+.curtain {
+  position: absolute;
+  inset: 0;
+}
+
+.night,
+.curtain {
+  background: #0c0709;
+}
+
+.sky {
+  background: linear-gradient(#0c0709 0%, #1b0d1c 45%, #3a1526 78%, #5e2230 100%);
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.lanterns,
+.couple,
+.ending,
+.line,
+.curtain {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.lanterns {
+  overflow: clip;
+}
+
+.lantern {
+  position: absolute;
+  top: 0;
+  width: calc(var(--size) * var(--u));
+  margin-left: calc(var(--size) * var(--u) / -2);
+  border: calc(4 * var(--u)) solid #fff4e2;
+  border-bottom-width: calc(15 * var(--u));
+  border-radius: 3px;
+  box-shadow: 0 0 calc(34 * var(--u)) rgb(255 176 92 / 0.55);
+  transform: translateY(105svh);
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.wish {
+  position: absolute;
+  right: 0;
+  bottom: calc(100svh - var(--flame) + 74 * var(--u));
+  left: 0;
+  display: grid;
+  justify-items: center;
+  padding: 0 24px;
+}
+
+.wishTitle {
+  color: #ffd9a0;
+  font-family: var(--font-pacifico), cursive;
+  font-size: calc(39 * var(--u));
+  line-height: 1.5;
+}
+
+.wishBody {
+  max-width: max(280px, calc(400 * var(--u)));
+  margin-top: calc(8 * var(--u));
+  font-family: var(--font-palanquin), sans-serif;
+  font-size: max(17px, calc(25 * var(--u)));
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.cake {
+  position: absolute;
+  top: calc(var(--flame) + 22 * var(--u));
+  left: calc(50% - 170 * var(--u));
+  width: calc(340 * var(--u));
+  height: calc(340 * var(--u));
+  cursor: pointer;
+}
+
+.cakeImage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Lilinnya berdiri di belakang kue, jadi pangkalnya tertutup. */
+.stick {
+  position: absolute;
+  top: calc(-16 * var(--u));
+  left: calc(50% - 7 * var(--u));
+  width: calc(14 * var(--u));
+  height: calc(72 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: repeating-linear-gradient(-45deg, #fff4e2 0 calc(7 * var(--u)), #ff8fab calc(7 * var(--u)) calc(14 * var(--u)));
+}
+
+.flame {
+  position: absolute;
+  top: var(--flame);
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.glow {
+  position: absolute;
+  top: calc(-260 * var(--u));
+  left: calc(-260 * var(--u));
+  width: calc(520 * var(--u));
+  height: calc(520 * var(--u));
+  background: radial-gradient(closest-side, rgb(255 190 110 / 0.5), rgb(255 150 80 / 0.16) 45%, transparent);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+.fire {
+  position: absolute;
+  bottom: calc(-6 * var(--u));
+  left: calc(-13 * var(--u));
+  width: calc(26 * var(--u));
+  height: calc(48 * var(--u));
+  transform-origin: 50% 100%;
+}
+
+.fireShape {
+  width: 100%;
+  height: 100%;
+  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+  background: radial-gradient(ellipse at 50% 78%, #fff 0 18%, #ffe9a8 38%, #ffb03b 68%, #ff7a2f 100%);
+  box-shadow: 0 0 calc(22 * var(--u)) #ffb35c;
+  transform-origin: 50% 100%;
+  animation: flicker 0.9s ease-in-out infinite alternate;
+}
+
+.smoke {
+  position: absolute;
+  top: calc(-16 * var(--u));
+  left: calc(-13 * var(--u));
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  background: radial-gradient(closest-side, rgb(255 246 236 / 0.7), transparent);
+  opacity: 0;
+}
+
+.blowLayer {
+  position: absolute;
+  top: calc(var(--flame) + 374 * var(--u));
+  right: 0;
+  left: 0;
+}
+
+.button {
+  border-radius: 999px;
+  background: #ffd75e;
+  box-shadow: 0 0 28px rgb(255 190 92 / 0.45);
+  color: #5a0f1c;
+  padding: 10px 26px;
+  font-family: var(--font-palanquin), sans-serif;
+  font-size: max(17px, calc(22 * var(--u)));
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Foto kalian dari belakang, menatap langitnya. */
+.couple {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(270 * var(--u));
+  height: calc(330 * var(--u));
+  margin-left: calc(-135 * var(--u));
+  overflow: clip;
+}
+
+.coupleImage {
+  width: 100%;
+  height: auto;
+  filter: brightness(0.62) sepia(0.45) saturate(1.3);
+}
+
+.words,
+.ending {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: calc(330 * var(--u));
+  left: 0;
+}
+
+.words::before,
+.ending::before {
+  position: absolute;
+  inset: 4% calc(50% - 300 * var(--u));
+  background: radial-gradient(closest-side, rgb(12 7 9 / 0.6) 40%, transparent);
+  content: "";
+}
+
+.words:empty {
+  display: none;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  width: max(300px, calc(410 * var(--u)));
+  max-width: calc(100vw - 40px);
+  margin: auto;
+  font-family: var(--font-pacifico), cursive;
+  font-size: max(21px, calc(33 * var(--u)));
+  line-height: 1.65;
+  text-shadow: 0 2px 12px #0c0709;
+  text-wrap: balance;
+}
+
+.ending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.ending > * {
+  position: relative;
+}
+
+.greeting > span {
+  display: block;
+}
+
+.greetingSmall {
+  color: #f9b9cb;
+  font-family: var(--font-pacifico), cursive;
+  font-size: calc(36 * var(--u));
+  line-height: 1.6;
+}
+
+.greetingName {
+  color: #ffd75e;
+  font-size: calc(98 * var(--u));
+  line-height: 1.1;
+  paint-order: stroke fill;
+  -webkit-text-stroke: calc(8 * var(--u)) #b3131f;
+}
+
+.endingBody {
+  margin-top: calc(16 * var(--u));
+  font-family: var(--font-palanquin), sans-serif;
+  font-size: max(17px, calc(25 * var(--u)));
+  line-height: 1.4;
+  text-shadow: 0 1px 8px #0c0709, 0 0 3px #0c0709;
+}
+
+.endingBody + .endingBody {
+  margin-top: 0;
+  color: #ffd9a0;
+  font-weight: 600;
+}
+
+.replay {
+  margin-top: calc(22 * var(--u));
+  background: rgb(255 246 236 / 0.14);
+  box-shadow: none;
+  color: #fff6ec;
+  font-size: max(15px, calc(18 * var(--u)));
+  padding: 9px 20px;
+}
+
+/* Tiap kata bergerak sendiri. */
+.line [data-word] {
+  display: inline-block;
+  margin-inline: 0.13em;
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(1) skewX(-3deg);
+  }
+  50% {
+    transform: scale(0.94, 1.08) skewX(2deg);
+  }
+  to {
+    transform: scale(1.04, 0.95) skewX(4deg);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* Tulisan kecilnya harus tetap terbaca saat ada foto yang lewat di belakangnya. */
+.ending::before {
+  background: radial-gradient(closest-side, rgb(12 7 9 / 0.76) 45%, transparent);
+}
+
+@media (min-aspect-ratio: 6/5) {
+  .words::before,
+  .ending::before {
+    inset: 0 calc(50% - 480 * var(--u));
+  }
+
+  .line {
+    width: calc(760 * var(--u));
+    font-size: max(19px, calc(42 * var(--u)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    margin-top: 0;
+    height: 100svh;
+  }
+
+  .fireShape,
+  .glow {
+    animation: none;
+  }
+}

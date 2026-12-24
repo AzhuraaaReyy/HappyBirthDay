@@ -1,0 +1,529 @@
+.track {
+  position: relative;
+  /* Mulai 140svh sebelum kubah selesai, saat bolanya mengecil. */
+  margin-top: -240svh;
+  height: 1005svh;
+  pointer-events: none;
+}
+
+.scene {
+  --bar: calc(96px + env(safe-area-inset-bottom));
+}
+
+/* Meneruskan latar gelap kubah sampai halamannya terbuka. */
+.night {
+  position: absolute;
+  inset: 0;
+  background: #0c0709;
+  visibility: hidden;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: #fbfaf9;
+  color: #3c4043;
+  font-family: var(--font-palanquin), sans-serif;
+}
+
+.contain {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.heading {
+  position: absolute;
+  top: calc(22 * var(--u));
+  right: calc(120 * var(--u));
+  left: calc(24 * var(--u));
+}
+
+.title {
+  color: #55585c;
+  font-size: calc(29 * var(--u));
+  line-height: 1.25;
+}
+
+.artist {
+  margin-top: calc(4 * var(--u));
+  color: #6a6d72;
+  font-size: max(12px, calc(16 * var(--u)));
+}
+
+.tabs {
+  display: flex;
+  gap: calc(8 * var(--u));
+  margin-top: calc(12 * var(--u));
+  font-size: max(12px, calc(16 * var(--u)));
+}
+
+.tabs span {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #f0f1fc;
+  padding: calc(3 * var(--u)) calc(18 * var(--u));
+}
+
+.tabs .tabActive {
+  border-color: #80838c;
+  background: #dfe2fa;
+}
+
+/* Piringan hitam, sekaligus tombol putar. */
+.disc {
+  position: absolute;
+  top: calc(20 * var(--u));
+  right: calc(20 * var(--u));
+  width: calc(88 * var(--u));
+  height: calc(88 * var(--u));
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.vinyl {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 20deg, transparent 0 8%, rgb(255 255 255 / 0.22) 13%, transparent 18% 58%, rgb(255 255 255 / 0.22) 63%, transparent 68%),
+    radial-gradient(circle, #f3b6c6 0 33%, transparent 34%),
+    repeating-radial-gradient(circle, #1a1517 0 2px, #2b2427 2px 3px);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.35);
+  animation: spin 5s linear infinite paused;
+}
+
+.scene[data-playing] .vinyl {
+  animation-play-state: running;
+}
+
+.label {
+  width: 30%;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.lyricsLayer {
+  position: absolute;
+  top: calc(160 * var(--u));
+  right: 0;
+  left: 0;
+  height: calc(232 * var(--u) + var(--spare) * 0.8);
+}
+
+/* Tepinya memudar, jadi kata yang keluar masuk tidak terpotong tajam. */
+.lyrics {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  mask-image:
+    linear-gradient(transparent, #000 25%, #000 88%, transparent),
+    linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+
+.lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.line {
+  width: max-content;
+  padding-block: calc(4 * var(--u));
+  font-size: max(20px, calc(37 * var(--u)));
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: pre;
+  transition: opacity 0.6s;
+}
+
+.current {
+  color: #25272a;
+  text-shadow: 0 0 18px #fff;
+}
+
+.word {
+  color: #c2185b;
+  text-shadow: 0 0 14px rgb(236 64 122 / 0.45);
+}
+
+.rest {
+  opacity: 0;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-right: -2px;
+  background: #c2185b;
+  vertical-align: -0.12em;
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+
+.scene[data-playing] .cursor {
+  animation: none;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Satu tombol untuk lagu, lirik, dan animasinya. */
+.start {
+  position: absolute;
+  top: calc(334 * var(--u) + var(--spare) * 0.4);
+  right: 0;
+  left: 0;
+  display: grid;
+  justify-items: center;
+}
+
+.startButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: #c2185b;
+  box-shadow: 0 6px 20px rgb(194 24 91 / 0.35);
+  color: #fff;
+  padding: 11px 24px 11px 18px;
+  font-family: var(--font-palanquin), sans-serif;
+  font-size: max(16px, calc(20 * var(--u)));
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    opacity 0.5s,
+    scale 0.5s;
+}
+
+.startButton svg {
+  width: 1.3em;
+}
+
+.startButton:disabled {
+  opacity: 0;
+  scale: 0.8;
+}
+
+.scene[data-startable] .startButton:enabled {
+  pointer-events: auto;
+}
+
+.hint {
+  position: absolute;
+  right: 0;
+  /* Di atas balon "Lagu kesukaan kita berdua". */
+  bottom: calc(var(--bar) + 84 * var(--u));
+  left: 0;
+  width: max-content;
+  margin-inline: auto;
+  border-radius: 999px;
+  background: rgb(37 39 42 / 0.88);
+  color: #fff;
+  padding: 6px 18px;
+  font-family: var(--font-palanquin), sans-serif;
+  font-size: 15px;
+  animation: hint 2.6s both;
+}
+
+.hint.hintStay {
+  animation: hint-in 0.6s both;
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hint {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  80% {
+    opacity: 1;
+  }
+}
+
+.lilies {
+  position: absolute;
+  width: calc(400 * var(--u));
+  height: calc(268 * var(--u));
+  opacity: 0.8;
+}
+
+.liliesLeft {
+  bottom: calc(var(--bar) + 150 * var(--u) + var(--spare) * 0.2);
+  left: calc(-60 * var(--u));
+}
+
+.liliesRight {
+  right: calc(-190 * var(--u));
+  bottom: calc(var(--bar) + 135 * var(--u) + var(--spare) * 0.2);
+}
+
+.liliesRight img {
+  scale: -1 1;
+}
+
+.photo {
+  position: absolute;
+  bottom: var(--bar);
+}
+
+.beat {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+.photoFront {
+  right: calc(-14 * var(--u));
+  width: calc(440 * var(--u));
+  height: calc(376 * var(--u));
+}
+
+.photoBack {
+  right: calc(20 * var(--u));
+  width: calc(290 * var(--u));
+  height: calc(400 * var(--u));
+}
+
+.couple {
+  position: absolute;
+  inset: 0;
+}
+
+/* Foto dibuka dan ditutup oleh tepi yang lembut. Nilainya digerakkan dari couple.tsx. */
+.cut {
+  --wipe-in: 1;
+  --wipe-out: 0;
+  --wipe-angle: 100deg;
+
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  mask-image:
+    linear-gradient(var(--wipe-angle), #000 calc(var(--wipe-in) * 135% - 35%), transparent calc(var(--wipe-in) * 135%)),
+    linear-gradient(var(--wipe-angle), transparent calc(var(--wipe-out) * 135% - 35%), #000 calc(var(--wipe-out) * 135%));
+  mask-composite: intersect;
+}
+
+.sweep {
+  position: absolute;
+  bottom: calc(var(--bar) - 40 * var(--u));
+  left: calc(50% - 340 * var(--u));
+  width: calc(680 * var(--u));
+  height: calc(452 * var(--u));
+  visibility: hidden;
+}
+
+.petal {
+  position: absolute;
+  width: calc(26 * var(--u));
+  height: calc(17 * var(--u));
+  border-radius: 100% 8% 100% 20%;
+  background: linear-gradient(135deg, #fbd3df, #ec7fa5 75%);
+  visibility: hidden;
+}
+
+.bubble {
+  position: absolute;
+  bottom: calc(var(--bar) + 26 * var(--u));
+  left: calc(16 * var(--u));
+  border-radius: calc(18 * var(--u)) calc(18 * var(--u)) calc(18 * var(--u)) 4px;
+  background: #e9eaee;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+  color: #25272a;
+  padding: calc(6 * var(--u)) calc(15 * var(--u));
+  font-size: max(12px, calc(17 * var(--u)));
+  rotate: -4deg;
+}
+
+.player {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  height: var(--bar);
+  align-items: start;
+  justify-items: center;
+  border-top: 1px solid #e3e1e4;
+  background: #fbfaf9;
+  padding: 8px 12px 0;
+}
+
+.bar {
+  display: flex;
+  width: min(100%, 520px);
+  height: 80px;
+  align-items: center;
+  gap: 12px;
+  border-radius: 14px;
+  background: #fdeef3;
+  padding: 0 18px 0 14px;
+}
+
+.toggle {
+  display: grid;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 50%;
+  background: #c2185b;
+  color: #fff;
+  cursor: pointer;
+}
+
+.toggle svg {
+  width: 28px;
+}
+
+.time {
+  min-width: 2.4em;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.seek {
+  min-width: 0;
+  height: 32px;
+  flex: 1;
+  appearance: none;
+  background: linear-gradient(90deg, #c2185b var(--played), #f0c3d1 var(--played)) center / 100% 5px no-repeat;
+  cursor: pointer;
+}
+
+.seek::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  appearance: none;
+  border-radius: 50%;
+  background: #c2185b;
+}
+
+.seek::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #c2185b;
+}
+
+.scene[data-live] :is(.player, .disc) {
+  pointer-events: auto;
+}
+
+/* Desktop: lirik di tengah, satu foto di tiap sisi. */
+@media (min-aspect-ratio: 6/5) {
+  .heading {
+    top: calc(34 * var(--u));
+    right: auto;
+    left: calc(44 * var(--u));
+    width: 40vw;
+  }
+
+  .disc {
+    top: calc(32 * var(--u));
+    right: calc(44 * var(--u));
+    width: calc(120 * var(--u));
+    height: calc(120 * var(--u));
+  }
+
+  .lyricsLayer {
+    top: calc(150 * var(--u));
+    right: 25vw;
+    bottom: calc(var(--bar) + 60 * var(--u));
+    left: 25vw;
+    height: auto;
+  }
+
+  .line {
+    font-size: max(19px, calc(48 * var(--u)));
+  }
+
+  /* Tengah kolom lirik, ditambah tinggi satu setengah baris. */
+  .start {
+    top: calc(75 * var(--u) + 50svh - 48px - 30 * var(--u) + 90 * var(--u));
+  }
+
+  .photoFront {
+    right: 1vw;
+    width: min(33vw, calc(620 * var(--u)));
+    height: calc(520 * var(--u));
+  }
+
+  .photoBack {
+    right: auto;
+    left: 2vw;
+    width: min(27vw, calc(400 * var(--u)));
+    height: min(calc(550 * var(--u)), 100svh - var(--bar) - 130 * var(--u));
+  }
+
+  .lilies {
+    /* Tidak melebar sampai ke lirik di layar yang hampir persegi. */
+    width: min(calc(600 * var(--u)), 44vw);
+    height: calc(400 * var(--u));
+  }
+
+  .liliesLeft {
+    bottom: min(calc(var(--bar) + 200 * var(--u)), 100svh - 530 * var(--u));
+    left: calc(-150 * var(--u));
+  }
+
+  .liliesRight {
+    right: calc(-120 * var(--u));
+    bottom: min(calc(var(--bar) + 210 * var(--u)), 100svh - 520 * var(--u));
+  }
+
+  .bubble {
+    right: 26vw;
+    bottom: calc(var(--bar) + 30 * var(--u));
+    left: auto;
+  }
+}
+
+/* Ponsel yang direbahkan: tidak ada tempat untuk tab di atas foto. */
+@media (max-height: 480px) {
+  .tabs {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Layar pertama untuk ucapannya. */
+  .track {
+    margin-top: 100svh;
+    height: 100svh;
+  }
+
+  .scene {
+    overflow: visible;
+  }
+
+  .vinyl {
+    animation: none;
+  }
+}
